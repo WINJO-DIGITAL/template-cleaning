@@ -1,0 +1,29 @@
+# BrightCoast Cleaning Co. (WINJO Digital Template Preview)
+
+> Example domestic and commercial cleaning business serving the Fylde Coast and Lancashire, UK. This site is a WINJO Digital template preview: the business, phone numbers (01253 496007, 07700 900107), reviews and prices are placeholders.
+
+## Services
+- Regular home cleaning (weekly or fortnightly), with the same dedicated cleaner each visit
+- One-off deep cleaning
+- End-of-tenancy cleaning for tenants, landlords and letting agents
+- Commercial and office cleaning
+- Move-in cleaning
+- Holiday let and Airbnb turnover cleaning
+
+## Trust
+- DBS-checked cleaners
+- Fully insured
+- Eco-friendly cleaning products
+- 48-hour re-clean guarantee
+
+## Estimates
+Use the online "Get Your Clean Estimate" tool: choose the clean type, bedrooms and bathrooms, optional extras (inside oven, inside fridge, interior windows, carpet steam clean), preferred day, then contact details. Prices shown are configurable example rates, not real quotes.
+
+## Areas covered
+Lytham, St Annes, Blackpool, Bispham, Marton, Cleveleys, Thornton, Poulton-le-Fylde, Kirkham, Wesham, Freckleton, Warton, Fleetwood, Preston.
+
+## Contact
+- Phone: 01253 496007 (demo number)
+- WhatsApp: 07700 900107 (demo number)
+- Email: hello@example.com
+- Website: https://template-cleaning.vercel.app/

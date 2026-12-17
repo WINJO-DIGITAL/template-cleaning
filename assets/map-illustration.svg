@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" width="420" height="320" role="img" aria-label="Illustrated map of the Fylde Coast and Lancashire">
+  <rect width="420" height="320" rx="18" fill="#F0FAFA"/>
+  <path d="M0 0h150c-20 40-10 80-30 120s-30 70-10 120-10 60-20 80H0z" fill="#CFEAF2"/>
+  <path d="M150 0c-20 40-10 80-30 120s-30 70-10 120-10 60-20 80" fill="none" stroke="#9FD3E2" stroke-width="4"/>
+  <g stroke="#D6EAEA" stroke-width="2" stroke-dasharray="6 6"><path d="M150 60h250M140 160h270M130 250h280"/></g>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F2929">
+    <g fill="#0D7A7A"><circle cx="170" cy="70" r="7"/><circle cx="160" cy="125" r="9"/><circle cx="175" cy="215" r="7"/><circle cx="230" cy="175" r="7"/><circle cx="215" cy="270" r="9"/></g>
+    <text x="184" y="75">Fleetwood</text>
+    <text x="176" y="130">Blackpool</text>
+    
+    <text x="190" y="220">Lytham St Annes</text>
+    <text x="244" y="180">Kirkham</text>
+    <text x="232" y="275">Preston</text>
+  </g>
+  <g transform="translate(320 40)"><path d="M20 0a20 20 0 0 1 20 20c0 15-20 36-20 36S0 35 0 20A20 20 0 0 1 20 0z" fill="#F4B740"/><circle cx="20" cy="20" r="8" fill="#fff"/></g>
+</svg>
