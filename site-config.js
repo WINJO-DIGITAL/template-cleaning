@@ -43,6 +43,19 @@ window.SITE_CONFIG = {
     ]
   },
 
+  /*
+   * PHOTOS: local files in assets/images/. Swap the src for the client's own
+   * photos (landscape, at least 800px wide, under 300KB works best).
+   */
+  images: {
+    hero: { src: "/assets/images/hero-kitchen.jpg", alt: "A bright, spotless modern kitchen with white units and a clean island" },
+    gallery: [
+      { src: "/assets/images/white-kitchen.jpg", alt: "A freshly cleaned open-plan kitchen and dining area", caption: "Kitchens left gleaming" },
+      { src: "/assets/images/living-room.jpg", alt: "A tidy, bright living room with a grey sofa and wooden floor", caption: "Living spaces refreshed" },
+      { src: "/assets/images/cleaning-windows.jpg", alt: "A cleaner wearing gloves wiping a window", caption: "Careful, detailed cleaning" }
+    ]
+  },
+
   hero: {
     eyebrow: "Domestic & Commercial Cleaning · Fylde Coast & Lancashire",
     title: "A spotless home or office, without lifting a finger",
@@ -132,6 +145,12 @@ window.SITE_CONFIG = {
     whatsapp: true,
     estimator: true,
     reviews: true,
-    stickyMobileBar: true
+    stickyMobileBar: true,
+    gallery: true
+  },
+
+  // Where the estimator sends enquiries (Vercel function in api/enquiry.js)
+  enquiry: {
+    endpoint: "/api/enquiry"
   }
 };

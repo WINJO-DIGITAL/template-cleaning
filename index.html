@@ -16,8 +16,12 @@
   <meta property="og:title" content="BrightCoast Cleaning Co. | Domestic &amp; Commercial Cleaning">
   <meta property="og:description" content="DBS-checked, insured cleaners across the Fylde Coast and Lancashire. Get an instant clean estimate online.">
   <meta property="og:url" content="https://template-cleaning-eight.vercel.app/">
-  <meta property="og:image" content="https://template-cleaning-eight.vercel.app/assets/og-image.svg">
+  <meta property="og:image" content="https://template-cleaning-eight.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BrightCoast Cleaning Co. – A spotless home or office, without lifting a finger">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://template-cleaning-eight.vercel.app/og-image.png">
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,8 +83,8 @@
           </div>
           <p class="hero-note">Takes about 60 seconds · No obligation · We'll confirm the final price before booking</p>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="/assets/hero-illustration.svg" alt="" width="560" height="500">
+        <div class="hero-art">
+          <img class="hero-photo" id="hero-photo" src="/assets/images/hero-kitchen.jpg" alt="A bright, spotless modern kitchen with white units and a clean island" width="1300" height="867" fetchpriority="high" decoding="async">
           <div class="float-card float-card-1">
             <span class="float-icon">✓</span>
             <div><strong>Same cleaner</strong><small>every visit</small></div>
@@ -189,13 +193,14 @@
               </div>
               <label class="field"><span>Anything else we should know? <span class="legend-optional">(optional)</span></span><textarea id="c-notes" name="notes" rows="3" placeholder="e.g. pets, parking, key collection"></textarea></label>
               <p class="form-error" id="form-error" role="alert" hidden></p>
-              <p class="privacy-note">We'll only use your details to reply about your clean. This template preview does not send or store anything.</p>
+              <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" id="c-hp" name="_hp" tabindex="-1" autocomplete="off"></label></div>
+              <p class="privacy-note">We'll only use your details to reply about your clean.</p>
             </fieldset>
 
             <div class="step step-done" data-step="6" tabindex="-1">
               <div class="done-icon" aria-hidden="true">✓</div>
-              <h3>Thanks, <span id="done-name">there</span>! Your estimate request is ready.</h3>
-              <p>Send it to us on WhatsApp in one tap, or give us a call and we'll confirm your booking.</p>
+              <h3>Thanks, <span id="done-name">there</span>! <span id="done-title">Your estimate request is ready.</span></h3>
+              <p id="done-text" role="status">Send it to us on WhatsApp in one tap, or give us a call and we'll confirm your booking.</p>
               <pre class="message-preview" id="message-preview"></pre>
               <div class="done-actions">
                 <a class="btn btn-whatsapp btn-lg" id="done-whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
@@ -233,6 +238,19 @@
         </div>
         <div class="tabs" id="checklist-tabs" role="tablist" aria-label="Rooms"></div>
         <div id="checklist-panels"></div>
+      </div>
+    </section>
+
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our Results</p>
+          <h2 id="gallery-title">Clean spaces you'll love coming home to</h2>
+          <p>A spotless finish, every visit. Replace these example photos with your own team's work.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
 

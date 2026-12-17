@@ -77,6 +77,22 @@
     return '<li class="pill">' + icon("check") + esc(p) + "</li>";
   }).join("");
 
+  /* ---------- Photos (from site-config.js) ---------- */
+  var imgs = C.images || {};
+  var heroPhoto = $("#hero-photo");
+  if (heroPhoto && imgs.hero && imgs.hero.src) {
+    heroPhoto.src = imgs.hero.src;
+    heroPhoto.alt = imgs.hero.alt || "";
+  }
+  var gallery = imgs.gallery || [];
+  if (features.gallery === false || !gallery.length) { var gs = $("#gallery"); if (gs) gs.hidden = true; }
+  else if ($("#gallery-grid")) {
+    $("#gallery-grid").innerHTML = gallery.map(function (g) {
+      return '<figure class="gallery-item"><img src="' + esc(g.src) + '" alt="' + esc(g.alt || "") + '" width="1300" height="867" loading="lazy" decoding="async">' +
+        (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+    }).join("");
+  }
+
   /* ---------- Trust bar ---------- */
   $("#trust-items").innerHTML = (C.trust || []).map(function (t) {
     return '<div class="trust-item"><span class="trust-icon">' + icon(t.icon) + '</span><div><strong>' + esc(t.title) + "</strong><p>" + esc(t.text) + "</p></div></div>";
@@ -158,7 +174,7 @@
     description: get("brand.tagline"),
     url: siteUrl + "/",
     logo: siteUrl + "/assets/logo.svg",
-    image: siteUrl + "/assets/og-image.svg",
+    image: siteUrl + "/og-image.png",
     telephone: contact.phoneTel,
     email: contact.email,
     priceRange: "££",
@@ -313,6 +329,47 @@
   });
   $("#btn-back").addEventListener("click", function () { err(""); showStep(state.step - 1, true); });
 
+  function showSendProblem() {
+    $("#done-title").textContent = "Your estimate request is ready.";
+    $("#done-text").textContent = "Sorry, we couldn't send your request automatically. Please send it on WhatsApp or give us a call and we'll confirm your booking.";
+  }
+
+  function enquiryPayload() {
+    var r = calc();
+    var addonNames = state.addons.map(function (id) { var a = (E.addons || []).filter(function (x) { return x.id === id; })[0]; return a ? a.label : id; });
+    return {
+      name: $("#c-name").value.trim(),
+      phone: $("#c-phone").value.trim(),
+      email: $("#c-email").value.trim(),
+      postcode: $("#c-postcode").value.trim().toUpperCase(),
+      notes: $("#c-notes").value.trim(),
+      cleanType: r.type ? r.type.label : "",
+      bedrooms: state.bedrooms,
+      bathrooms: state.bathrooms,
+      addons: addonNames,
+      day: state.day || "",
+      time: state.time,
+      estimate: money(r.total) + (r.type ? " " + r.type.unit : ""),
+      summary: buildMessage(),
+      _hp: $("#c-hp") ? $("#c-hp").value : ""
+    };
+  }
+
+  function sendEnquiry(payload) {
+    var endpoint = (C.enquiry && C.enquiry.endpoint) || "/api/enquiry";
+    if (!window.fetch) return Promise.reject(new Error("fetch unsupported"));
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok || !data) return { ok: false };
+        return data;
+      });
+    });
+  }
+
   $("#estimator-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var missing = [];
@@ -327,13 +384,33 @@
     if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { missing.push("a valid email"); email.classList.add("is-invalid"); } else email.classList.remove("is-invalid");
     if (missing.length) { err("Please add " + missing.join(", ") + "."); return; }
     err("");
-    // Template preview: nothing is sent or stored. The summary is handed to WhatsApp / phone.
     $("#done-name").textContent = $("#c-name").value.trim().split(/\s+/)[0];
     var msg = buildMessage();
     $("#message-preview").textContent = msg;
     $("#done-whatsapp").href = waLink(msg);
     if (features.whatsapp === false) $("#done-whatsapp").hidden = true;
-    showStep(6, true);
+
+    var btn = $("#btn-submit");
+    var payload = enquiryPayload();
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    sendEnquiry(payload).then(function (res) {
+      if (res && res.ok && res.mode === "demo") {
+        $("#done-title").textContent = "Your estimate request is ready.";
+        $("#done-text").textContent = "This preview is in demo mode, so nothing was emailed. Send it to us on WhatsApp in one tap, or give us a call and we'll confirm your booking.";
+      } else if (res && res.ok) {
+        $("#done-title").textContent = "We've received your estimate request.";
+        $("#done-text").textContent = "We'll be in touch shortly to confirm your booking. You can also send it on WhatsApp or give us a call.";
+      } else {
+        showSendProblem();
+      }
+    }).catch(function () {
+      showSendProblem();
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "Get My Estimate";
+      showStep(6, true);
+    });
   });
   $("#start-again").addEventListener("click", function () {
     $("#estimator-form").reset();
