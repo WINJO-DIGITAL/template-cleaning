@@ -26,4 +26,4 @@ Lytham, St Annes, Blackpool, Bispham, Marton, Cleveleys, Thornton, Poulton-le-Fy
 - Phone: 01253 496007 (demo number)
 - WhatsApp: 07700 900107 (demo number)
 - Email: hello@example.com
-- Website: https://template-cleaning.vercel.app/
+- Website: https://template-cleaning-eight.vercel.app/

@@ -2,7 +2,7 @@
 
 A fast, static, single-page website template for UK cleaning businesses, built by **WINJO Digital**. No build step, no framework: plain HTML, CSS and vanilla JavaScript.
 
-- **Live preview:** https://template-cleaning.vercel.app
+- **Live preview:** https://template-cleaning-eight.vercel.app
 - **Demo brand:** BrightCoast Cleaning Co. (example data only, marked as a WINJO Digital Template Preview)
 
 ## Files

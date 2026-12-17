@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
   template: {
     isPreview: true, // set false to hide the "Template Preview" banner
     footerNote: "WINJO Digital Template Preview: example business, placeholder contact details and prices.",
-    siteUrl: "https://template-cleaning.vercel.app"
+    siteUrl: "https://template-cleaning-eight.vercel.app"
   },
 
   brand: {
